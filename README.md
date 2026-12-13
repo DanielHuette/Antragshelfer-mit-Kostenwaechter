@@ -1,4 +1,4 @@
-# Antragshelfer
+# Antragshelfer mit Kostenwächter
 
 [Deutsche Fassung](README.de.md) · [Live demo](https://daniel-huette.repocity.io/antragshelfer/)
 
@@ -73,7 +73,7 @@ Correct answers per language in production: ar 100.0 %, de 100.0 %, en 100.0 %, 
 
 ## Cost guard
 
-Repeated questions are answered from an answer memory, the [Kostenwächter](https://github.com/DanielHuette/Kostenwaechter). Claude Haiku writes a short German core question without personal details while it reads the question anyway; a keyword search picks the three most similar stored core questions, and Claude Haiku decides strictly whether one of them means exactly the same. If so, the stored answer comes back with its quotes, translated by Claude Sonnet when needed, and code checks that every number stays the same. Only fully backed answers are stored, never an individual case, and the memory is emptied every month when the sources are reloaded.
+Repeated questions are answered from an answer memory, the [Kostenwächter](kostenwaechter/README.md). Claude Haiku writes a short German core question without personal details while it reads the question anyway; a keyword search picks the three most similar stored core questions, and Claude Haiku decides strictly whether one of them means exactly the same. If so, the stored answer comes back with its quotes, translated by Claude Sonnet when needed, and code checks that every number stays the same. Only fully backed answers are stored, never an individual case, and the memory is emptied every month when the sources are reloaded.
 
 Measured on 156 questions (the test set plus reworded repeats in six languages and follow-up questions), answering every question anew and with memory in the same run: 97.7 % correct both times, 0 invented both times, $10.82 against $6.86 per 1,000 questions. 70 answers came from memory at 3.2 % of the price of a fresh answer, and none of 8 questions that sound almost the same but ask something else got a stored answer. Details: [`results/kostenwaechter.json`](results/kostenwaechter.json); the saving on real visitor questions is shown live on the [demo page](https://daniel-huette.repocity.io/antragshelfer/#entwickler).
 

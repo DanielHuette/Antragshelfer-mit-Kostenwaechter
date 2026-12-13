@@ -1,0 +1,42 @@
+[project]
+name = "kostenwaechter"
+version = "0.2.0"
+description = "Answer memory for language-model applications: recognises repeated questions of the same meaning in any language, answers them from memory and logs what every request cost."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Daniel Hütte" }]
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kostenwaechter"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF", "PL", "PT", "C4", "RET"]
+ignore = ["PLR0913", "PLR2004", "RUF001"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+mypy_path = "src"
+packages = ["kostenwaechter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

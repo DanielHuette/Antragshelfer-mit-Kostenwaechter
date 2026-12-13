@@ -52,7 +52,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.13,<5" },
     { name = "fastapi", specifier = ">=0.115,<1" },
     { name = "httpx", specifier = ">=0.28,<1" },
-    { name = "kostenwaechter", url = "https://github.com/DanielHuette/Kostenwaechter/archive/refs/tags/v0.2.0.tar.gz" },
+    { name = "kostenwaechter", directory = "kostenwaechter" },
     { name = "lxml", specifier = ">=5.3,<7" },
     { name = "pydantic", specifier = ">=2.9,<3" },
     { name = "pydantic-settings", specifier = ">=2.6,<3" },
@@ -283,8 +283,16 @@ wheels = [
 [[package]]
 name = "kostenwaechter"
 version = "0.2.0"
-source = { url = "https://github.com/DanielHuette/Kostenwaechter/archive/refs/tags/v0.2.0.tar.gz" }
-sdist = { hash = "sha256:115c56ccad254ad4988f8a4896de28e1f3af9e47b2abeca444094dad256b5334" }
+source = { directory = "kostenwaechter" }
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=1.13" },
+    { name = "pytest", specifier = ">=8.3" },
+    { name = "ruff", specifier = ">=0.8" },
+]
 
 [[package]]
 name = "librt"
