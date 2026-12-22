@@ -111,6 +111,8 @@ function startTour() {
   render();
 }
 
+const ANDROID_APP = 'https://apps.repocity.io/downloads/Antragshelfer-Android.apk';
+
 function setUpInstall() {
   const offers = [...document.querySelectorAll('[data-installieren]')];
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -118,6 +120,13 @@ function setUpInstall() {
   let prompt = null;
   if (standalone) {
     offers.forEach((node) => { node.hidden = true; });
+    return;
+  }
+  if (/android/i.test(navigator.userAgent)) {
+    offers.forEach((node) => {
+      const link = node.tagName === 'A' ? node : node.querySelector('a');
+      if (link) link.href = ANDROID_APP;
+    });
     return;
   }
   window.addEventListener('beforeinstallprompt', (event) => {
